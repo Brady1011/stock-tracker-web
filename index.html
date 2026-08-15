@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>股票每日追蹤</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>股票每日追蹤</h1>
+  <button id="btn-logout" class="link-btn hidden">登出</button>
+</header>
+
+<main id="app">
+
+  <!-- 未登入：登入/註冊 -->
+  <section id="view-auth" class="view">
+    <div class="card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active">登入</button>
+        <button id="tab-register" class="tab">註冊</button>
+      </div>
+
+      <form id="form-login" class="form">
+        <label>Email<input type="email" id="login-email" required></label>
+        <label>密碼<input type="password" id="login-password" required></label>
+        <button type="submit">登入</button>
+        <p id="login-error" class="error"></p>
+      </form>
+
+      <form id="form-register" class="form hidden">
+        <label>顯示名稱<input type="text" id="reg-name" placeholder="例如：Brady" required></label>
+        <label>Email<input type="email" id="reg-email" required></label>
+        <label>密碼（至少 6 碼）<input type="password" id="reg-password" minlength="6" required></label>
+        <button type="submit">註冊</button>
+        <p id="register-error" class="error"></p>
+        <p id="register-success" class="success"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 已登入但還沒被管理者核准 -->
+  <section id="view-pending" class="view hidden">
+    <div class="card center">
+      <p>帳號註冊成功，正在等待管理者審核。</p>
+      <p class="muted">核准後就能新增追蹤清單、即時查詢股票資料。</p>
+    </div>
+  </section>
+
+  <!-- 已核准：主畫面 -->
+  <section id="view-main" class="view hidden">
+
+    <div class="card">
+      <h2>即時查詢</h2>
+      <form id="form-query" class="row-form">
+        <input type="text" id="query-code" placeholder="股票代號，例如 2330" required>
+        <button type="submit">查詢</button>
+      </form>
+      <div id="query-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>我的追蹤清單</h2>
+      <form id="form-add" class="row-form-3">
+        <input type="text" id="add-code" placeholder="代號" required>
+        <input type="text" id="add-name" placeholder="名稱" required>
+        <input type="number" id="add-entry" placeholder="進場價（可留空）" step="0.01">
+        <button type="submit">新增</button>
+      </form>
+      <p id="add-error" class="error"></p>
+      <ul id="watchlist" class="watchlist"></ul>
+    </div>
+
+  </section>
+
+  <!-- 管理者：待審核清單 -->
+  <section id="view-admin" class="view hidden">
+    <div class="card">
+      <h2>待審核使用者</h2>
+      <ul id="pending-users" class="watchlist"></ul>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
