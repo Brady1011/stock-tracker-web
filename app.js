@@ -90,7 +90,34 @@ async function render(session) {
   }
   showViews(profile.role === 'admin' ? ['main', 'admin'] : ['main']);
   loadWatchlist();
+  loadTodayReport();
   if (profile.role === 'admin') loadPendingUsers();
+}
+
+// ---------------- 每日報告 ----------------
+
+async function loadTodayReport() {
+  const info = $('report-info');
+  const frame = $('report-frame');
+  frame.style.display = 'none';
+  info.textContent = '讀取中…';
+
+  const { data, error } = await supabase
+    .from('reports').select('html,report_date')
+    .order('report_date', { ascending: false })
+    .limit(1).maybeSingle();
+
+  if (error) {
+    info.textContent = '讀取失敗：' + error.message;
+    return;
+  }
+  if (!data) {
+    info.textContent = '目前還沒有報告紀錄，排程跑過一次（08:00 或 20:00）後就會出現。';
+    return;
+  }
+  info.textContent = `報告日期：${data.report_date}`;
+  frame.srcdoc = data.html;
+  frame.style.display = 'block';
 }
 
 supabase.auth.onAuthStateChange((_event, session) => render(session));
